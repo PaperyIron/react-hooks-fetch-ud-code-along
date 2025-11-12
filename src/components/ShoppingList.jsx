@@ -20,6 +20,15 @@ function ShoppingList() {
       .catch(error => console.log(error))
   }, []);
 
+  function handleUpdateItem(updatedItem) {
+    const updatedItems = items.map(item => {
+      if(item.id === updatedItem.id) {
+        return updatedItem;
+      }
+    });
+    setItems(updatedItems);
+  }
+
   function handleAddItem(newItem) {
     setItems([...items, newItem]);
   }
